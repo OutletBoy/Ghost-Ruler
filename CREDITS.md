@@ -9,8 +9,17 @@
 - **Fredoka** and **Nunito**, SIL Open Font License 1.1, loaded from Google Fonts.
 
 ## 3D models, art and sound
-- All 3D models in r2 (house, furniture, ghosts, people, garden) are built in code for this game. No outside model packs are used yet.
-- All sound effects and music are generated in code with the Web Audio API. No audio files.
+- All 3D models up to r12.2 (house, furniture, ghosts, people, garden) are built in code for this game.
+- All sound effects and music up to r12.2 are generated in code with the Web Audio API. No audio files.
 - r1 art is hand-made inline SVG.
 
-If CC0 model packs are added later, list each pack here with its author, link and license.
+### Looks test page (versions/ghost-ruler-looks.html)
+Free to use, CC0 1.0 (public domain). No credit is required; we give one anyway.
+- **KayKit Adventurers Character Pack 1.0** by Kay Lousberg (kaylousberg.com). The hunters' bodies and their idle, walk and flinch animations, recoloured per hunter.
+- **KayKit Furniture Bits 1.0** by Kay Lousberg. Furniture in the rooms.
+- **KayKit Halloween Bits** by Kay Lousberg. The graveyard, trees and pumpkins in the yard.
+- **UI Pack 2.0** by Kenney (kenney.nl). The buttons, redrawn with rounder corners and recoloured.
+- **Interface Sounds, Impact Sounds and RPG Audio** by Kenney. Taps, picks, hits, boxes, doors and coins, in `versions/ghost-ruler-looks-audio/`.
+- Footsteps, voices, ghost moves and all music are still made in code.
+
+If more CC0 packs are added later, list each pack here with its author, link and license.

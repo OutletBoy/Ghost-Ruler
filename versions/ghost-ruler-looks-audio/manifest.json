@@ -1,0 +1,221 @@
+{
+ "sfx": {
+  "tap": [
+   {
+    "file": "click_002.mp3",
+    "gain": 0.55,
+    "loop": false
+   },
+   {
+    "file": "click_003.mp3",
+    "gain": 0.55,
+    "loop": false
+   }
+  ],
+  "select": [
+   {
+    "file": "select_002.mp3",
+    "gain": 0.6,
+    "loop": false
+   }
+  ],
+  "cancel": [
+   {
+    "file": "back_002.mp3",
+    "gain": 0.6,
+    "loop": false
+   }
+  ],
+  "deny": [
+   {
+    "file": "error_004.mp3",
+    "gain": 0.55,
+    "loop": false
+   }
+  ],
+  "place": [
+   {
+    "file": "drop_002.mp3",
+    "gain": 0.6,
+    "loop": false
+   }
+  ],
+  "pick": [
+   {
+    "file": "pluck_001.mp3",
+    "gain": 0.6,
+    "loop": false
+   }
+  ],
+  "go": [
+   {
+    "file": "confirmation_002.mp3",
+    "gain": 0.6,
+    "loop": false
+   }
+  ],
+  "start": [
+   {
+    "file": "confirmation_001.mp3",
+    "gain": 0.65,
+    "loop": false
+   }
+  ],
+  "pause": [
+   {
+    "file": "minimize_003.mp3",
+    "gain": 0.55,
+    "loop": false
+   }
+  ],
+  "unpause": [
+   {
+    "file": "maximize_003.mp3",
+    "gain": 0.55,
+    "loop": false
+   }
+  ],
+  "ask": [
+   {
+    "file": "question_002.mp3",
+    "gain": 0.6,
+    "loop": false
+   }
+  ],
+  "slider": [
+   {
+    "file": "tick_002.mp3",
+    "gain": 0.4,
+    "loop": false
+   }
+  ],
+  "tick": [
+   {
+    "file": "tick_001.mp3",
+    "gain": 0.45,
+    "loop": false
+   }
+  ],
+  "toast": [
+   {
+    "file": "glass_002.mp3",
+    "gain": 0.5,
+    "loop": false
+   }
+  ],
+  "bump": [
+   {
+    "file": "impactSoft_medium_000.mp3",
+    "gain": 0.7,
+    "loop": false
+   },
+   {
+    "file": "impactSoft_medium_002.mp3",
+    "gain": 0.7,
+    "loop": false
+   }
+  ],
+  "trip": [
+   {
+    "file": "impactPlank_medium_001.mp3",
+    "gain": 0.7,
+    "loop": false
+   }
+  ],
+  "whiff": [
+   {
+    "file": "cloth1.mp3",
+    "gain": 0.6,
+    "loop": false
+   },
+   {
+    "file": "cloth3.mp3",
+    "gain": 0.6,
+    "loop": false
+   }
+  ],
+  "dodge": [
+   {
+    "file": "cloth2.mp3",
+    "gain": 0.6,
+    "loop": false
+   }
+  ],
+  "door": [
+   {
+    "file": "doorOpen_1.mp3",
+    "gain": 0.7,
+    "loop": false
+   },
+   {
+    "file": "doorOpen_2.mp3",
+    "gain": 0.7,
+    "loop": false
+   }
+  ],
+  "ghostHurt": [
+   {
+    "file": "impactPunch_medium_000.mp3",
+    "gain": 0.7,
+    "loop": false
+   },
+   {
+    "file": "impactPunch_medium_002.mp3",
+    "gain": 0.7,
+    "loop": false
+   }
+  ],
+  "hunterHurt": [
+   {
+    "file": "impactPunch_heavy_000.mp3",
+    "gain": 0.7,
+    "loop": false
+   },
+   {
+    "file": "impactPunch_heavy_002.mp3",
+    "gain": 0.7,
+    "loop": false
+   }
+  ],
+  "boxed": [
+   {
+    "file": "impactMetal_medium_001.mp3",
+    "gain": 0.65,
+    "loop": false
+   }
+  ],
+  "clash": [
+   {
+    "file": "impactMetal_heavy_000.mp3",
+    "gain": 0.6,
+    "loop": false
+   }
+  ],
+  "jarred": [
+   {
+    "file": "impactGlass_medium_001.mp3",
+    "gain": 0.65,
+    "loop": false
+   }
+  ],
+  "freed": [
+   {
+    "file": "impactGlass_light_002.mp3",
+    "gain": 0.65,
+    "loop": false
+   }
+  ],
+  "cash": [
+   {
+    "file": "handleCoins.mp3",
+    "gain": 0.6,
+    "loop": false
+   },
+   {
+    "file": "handleCoins2.mp3",
+    "gain": 0.6,
+    "loop": false
+   }
+  ]
+ }
+}
