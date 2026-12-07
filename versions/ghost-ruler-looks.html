@@ -1066,9 +1066,11 @@ body.r9.side-hunter #app::after { box-shadow: inset 0 0 0 3px rgba(255,179,71,.6
 .wheel121.pics13 .wpic13 { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,.18); border: 4px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.4); }
 .wheel121.pics13 .wg .wpic13 { border-color: #efe6ff; } .wheel121.pics13 .wh .wpic13 { border-color: #fff0dc; }
 .wheel121.pics13 .wg { right: 9%; } .wheel121.pics13 .wh { left: 9%; }
-/* Dec 7 build 3: the "Nobody hurt" why-not tag sat half off the card's bottom edge; it now sits on the top edge, left of the cost */
-.tray11 .it11 .nope11 { top: -9px; bottom: auto; left: 4px; transform: none; max-width: calc(100% - 38px); overflow: hidden; z-index: 1; }
+/* Dec 7 build 3: the "Nobody hurt" why-not tag sat half off the card's bottom edge (and on the top edge it covered the name);
+   it is now a row inside the card, in place of the reach chips, so the card says why it can't be played in full */
+.tray11 .it11 .nope11 { position: static; transform: none; align-self: flex-start; max-width: 100%; height: auto; min-height: 17px; padding: 2px 6px; font-size: 11px; line-height: 13px; white-space: normal; border-radius: 8px; }
 .tray11 .it11 .nope11 b { overflow: hidden; text-overflow: ellipsis; }
+.tray11 .it11:has(.nope11) .kws { display: none; }
 /* Dec 7 build 3: at 360 px the Undo button sat over the 4th chip; the roster tightens a little more there */
 @media (max-width: 370px) {
   .tray11 .chips10 { gap: 2px; } .tray11 .chip10 { width: 44px; } .tray11 .chip10 small { max-width: 44px; }
