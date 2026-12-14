@@ -1442,11 +1442,10 @@ p.act13s.ok { color: var(--good); } p.act13s.short .ic { color: #ffb347; }
 .pf15b, .cp15b { position: relative; }
 .tw15b { position: absolute; right: -6px; bottom: -6px; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
   background: #2a2340; border: 2px solid var(--r, #ffb347); box-shadow: 0 0 10px color-mix(in srgb, var(--r, #ffb347) 70%, transparent); color: var(--r, #ffb347); }
-.tw15b img { width: 46px !important; height: 46px !important; max-width: none; }
+.tw15b img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 35%; transform: scale(1.15); }
 .tw15b .ic { font-size: 18px; }
 .cp15b .tw15b { width: 30px; height: 30px; right: -8px; bottom: -8px; --r: #ffb347; }
 .up13u .pf15b .tw15b { width: 30px; height: 30px; right: -5px; bottom: -5px; }
-.up13u .pf15b .tw15b img { width: 38px !important; height: 38px !important; }
 .pr15b { display: inline-flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
 .pr15b span { color: var(--muted); font-weight: 600; font-size: 13px; }
 .gname13s:has(.pr15b) { flex-wrap: wrap; row-gap: 2px; }
