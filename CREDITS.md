@@ -19,7 +19,11 @@ Free to use, CC0 1.0 (public domain). No credit is required; we give one anyway.
 - **KayKit Furniture Bits 1.0** by Kay Lousberg. Furniture in the rooms.
 - **KayKit Halloween Bits** by Kay Lousberg. The graveyard, trees and pumpkins in the yard.
 - **UI Pack 2.0** by Kenney (kenney.nl). The buttons, redrawn with rounder corners and recoloured.
-- **Interface Sounds, Impact Sounds and RPG Audio** by Kenney. Taps, picks, hits, boxes, doors and coins, in `versions/ghost-ruler-looks-audio/`.
-- Footsteps, voices, ghost moves and all music are still made in code.
+- **Interface Sounds, Impact Sounds and RPG Audio** by Kenney. In `versions/ghost-ruler-looks-audio/`. The old game uses them for taps, picks, hits, boxes, doors and coins.
+
+## Sound
+- Impact Sounds and RPG Audio by Kenney (CC0). 28 short knocks, creaks and scrapes, used as layers inside some effects.
+- Everything else is made in code by the game itself: the effects, the spook voices, the instruments and all the music. The tunes are original.
+- Interface Sounds is no longer used by the new game's menus.
 
 If more CC0 packs are added later, list each pack here with its author, link and license.
