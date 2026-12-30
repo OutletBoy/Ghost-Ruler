@@ -1,0 +1,36 @@
+{
+ "id": "/Ghost-Ruler/play/",
+ "name": "Ghost Ruler",
+ "short_name": "Ghost Ruler",
+ "description": "Cute spooks, a haunted board, one goal: reach your opponent's Ouija board first.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#120e33",
+ "theme_color": "#120e33",
+ "categories": [
+  "games"
+ ],
+ "lang": "en",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

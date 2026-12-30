@@ -1,0 +1,36 @@
+{
+ "id": "/Ghost-Ruler/versions/ghost-ruler-looks",
+ "name": "Ghost Ruler Test",
+ "short_name": "Ruler Test",
+ "description": "Cute spooks, a haunted board, one goal: reach your opponent's Ouija board first.",
+ "start_url": "./ghost-ruler-looks.html",
+ "scope": "./ghost-ruler-looks",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#120e33",
+ "theme_color": "#120e33",
+ "categories": [
+  "games"
+ ],
+ "lang": "en",
+ "icons": [
+  {
+   "src": "../play/test-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../play/test-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../play/test-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

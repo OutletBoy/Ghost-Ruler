@@ -6,7 +6,7 @@
 - Rounded box shape adapted from three.js `RoundedBoxGeometry` (MIT).
 
 ## Fonts
-- **Fredoka** and **Nunito**, SIL Open Font License 1.1, loaded from Google Fonts.
+- **Fredoka**, SIL Open Font License 1.1, and **Luckiest Guy**, Apache License 2.0: our own copies in `play/fonts/`, each with its license. The start page also loads **Nunito** (SIL Open Font License 1.1) from Google Fonts.
 
 ## 3D models, art and sound
 - All 3D models up to r12.2 (house, furniture, ghosts, people, garden) are built in code for this game.

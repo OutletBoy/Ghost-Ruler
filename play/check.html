@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Ghost Ruler: offline check</title>
+<style>body{margin:0;padding:20px 16px 40px;background:#120e33;color:#fff3da;font:16px/1.4 system-ui,sans-serif;max-width:560px;margin:auto}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 14px;color:#cfc2f0}ol{margin:0;padding:0;list-style:none}li{padding:9px 12px;margin:0 0 7px;border-radius:12px;background:#1f1950}li.y::before{content:'Works  ';color:#7fe0a0;font-weight:700}li.n::before{content:'Broken  ';color:#ff8f8f;font-weight:700}li small{display:block;color:#cfc2f0}#sum{font-size:19px;font-weight:700;margin:14px 0}iframe{width:100%;height:110px;border:0;border-radius:12px;background:#000}</style></head>
+<body><h1>Offline check</h1><p>This tries out, in this browser, how the game updates and how it opens with no signal. It uses pretend versions and never touches your save.</p>
+<ol id="list"></ol><div id="sum">Checking…</div><iframe id="f" title="A pretend version"></iframe>
+<script>
+(async () => {
+  const list = document.getElementById('list'), sum = document.getElementById('sum'), f = document.getElementById('f'); let good = 0, bad = 0; const wait = ms => new Promise(r => setTimeout(r, ms));
+  const row = (ok, t, note) => { const li = document.createElement('li'); li.className = ok ? 'y' : 'n'; li.textContent = t; if (note) { const s = document.createElement('small'); s.textContent = note; li.append(s); } list.append(li); ok ? good++ : bad++; };
+  try {
+    if (!navigator.serviceWorker) throw new Error('this browser has no way to keep a page (a private window, perhaps)');
+    const scope = new URL('check/', location.href).href; for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope === scope) await r.unregister(); for (const k of ['ghost-ruler-check-1', 'ghost-ruler-checkmode']) await caches.delete(k);
+    const r = await navigator.serviceWorker.register('check/sw.js', { scope: 'check/', updateViaCache: 'none' }), w = r.installing || r.waiting || r.active; await Promise.race([new Promise(ok => { if (w.state === 'activated') ok(); w.addEventListener('statechange', () => { if (w.state === 'activated') ok(); }); }), wait(15000).then(() => { throw new Error('the helper never settled in: ' + w.state); })]);
+    const tell = d => new Promise((ok, no) => { const c = new MessageChannel(); c.port1.onmessage = e => ok(e.data); setTimeout(() => no(new Error('no answer')), 8000); w.postMessage(d, [c.port2]); }), kept = async () => (await tell({ ask: 'kept' })).kept;
+    let n = 0; const open = async q => { const t = performance.now(); f.src = 'check/' + (q || ''); await Promise.race([new Promise(ok => { f.onload = ok; }), wait(12000)]); await wait(700); let s = null, pic = false; try { s = f.contentWindow.__BUILD || null; const i = f.contentDocument.querySelector('img'); pic = !!i && i.naturalWidth > 0; } catch (e) { /* an error page */ } return { s, pic, ms: Math.round(performance.now() - t - 700) }; };
+    const A = 'aaaaaaaaaa', B = 'bbbbbbbbbb', C = 'cccccccccc'; let o;
+    row(await kept() === A, 'The first version is kept on the phone');
+    await tell({ mode: { stamp: A, up: 0 } }); o = await open(); row(o.s === A && o.pic, 'No signal: it opens, with its picture', `${o.ms} ms`);
+    await tell({ mode: { stamp: B, up: 1 } }); o = await open(); row(o.s === B, 'A new version is put up: it shows on the next opening', `opened ${o.s}`); row(await kept() === B, 'and that one is kept now');
+    await tell({ mode: { stamp: B, up: 0 } }); o = await open(); row(o.s === B, 'No signal again: the new one opens');
+    await tell({ mode: { stamp: C, up: 1, breaks: 1 } }); o = await open(); row(o.s !== C && await kept() === B, 'A download that breaks off never replaces the kept one', `this opening showed ${o.s || 'half a page'}`); o = await open('?kept=1'); row(o.s === B, 'The page then asks for the kept one and gets it');
+    o = await open(); row(o.s === B, 'The opening after that is whole too');
+    await tell({ mode: { stamp: C, up: 1, cut: 1 }, heal: 1 }); await open(); row(await kept() === B, 'A download that is cut short is never kept');
+    await tell({ mode: { stamp: C, up: 1, slow: 1 }, heal: 1 }); o = await open(); row(o.s === B && o.ms < 5000, 'A very slow signal: the kept one opens, without a long wait', `${o.ms} ms`);
+    await tell({ mode: { stamp: C, up: 1 }, heal: 1 }); o = await open(); row(o.s === C && await kept() === C, 'The signal is back: the newest one opens and is kept');
+    await r.unregister(); for (const k of ['ghost-ruler-check-1', 'ghost-ruler-checkmode']) await caches.delete(k);
+    // the real game on this phone, if it is kept here: only looked at
+    for (const [name, at, build] of [['The game', '../play/kept-page', '../versions/ghost-ruler-looks.build.txt'], ['The test page', '../versions/kept-page', '../versions/ghost-ruler-looks.build.txt']]) { const box = `ghost-ruler-${name === 'The game' ? 'play' : 'test'}-1`; if (!(await caches.has(box))) continue; const q = await (await caches.open(box)).match(new URL(at, location.href).href); if (!q) continue; const t = await q.text(), s = q.headers.get('x-stamp'), up = (await (await fetch(build + '?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); row(t.trim().endsWith(`<!--whole ${s}-->`), `${name} is kept here, whole`, `version ${s}, ${(t.length / 1048576).toFixed(1)} MB${s === up ? ', the newest' : `; the newest is ${up}`}`); }
+  } catch (e) { row(false, 'The check stopped', String(e && e.message || e)); }
+  sum.textContent = bad ? `${bad} of ${good + bad} didn't work` : `All ${good} work`; f.remove();
+})();
+</script></body></html>
